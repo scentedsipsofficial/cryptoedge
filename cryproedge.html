@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CryptoEdge Academy | Master the Markets</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #000;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.98);
+            backdrop-filter: blur(10px);
+            padding: 1.2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 255, 136, 0.2);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #00FF88, #39FF14);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(0, 255, 136, 0.5);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            color: #00FF88;
+            text-shadow: 0 0 10px #00FF88;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            text-align: center;
+            margin-top: 0;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #000 0%, #003300 100%);
+            z-index: 1;
+        }
+
+        .grid-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 255, 136, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 136, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+            z-index: 2;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            max-width: 900px;
+            padding: 0 2rem;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #fff, #00FF88);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: fadeInUp 1s ease;
+            min-height: 5rem;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            color: #00FF88;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1.2s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            animation: fadeInUp 1.4s ease;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            border-radius: 5px;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #00FF88, #39FF14);
+            color: #000;
+            box-shadow: 0 0 30px rgba(0, 255, 136, 0.5);
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 0 50px rgba(0, 255, 136, 0.8);
+            transform: translateY(-3px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #00FF88;
+            border: 2px solid #00FF88;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(0, 255, 136, 0.1);
+            box-shadow: 0 0 30px rgba(0, 255, 136, 0.3);
+        }
+
+        /* Sections */
+        section {
+            padding: 6rem 5%;
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #fff, #00FF88);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #888;
+            margin-bottom: 4rem;
+            font-size: 1.2rem;
+        }
+
+        /* About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-card {
+            background: linear-gradient(135deg, #0f2d25 0%, #001a00 100%);
+            padding: 2rem;
+            border-radius: 10px;
+            border: 1px solid rgba(0, 255, 136, 0.2);
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .about-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 40px rgba(0, 255, 136, 0.3);
+            border-color: #00FF88;
+        }
+
+        .about-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #00FF88;
+        }
+
+        .about-card h3 {
+            color: #00FF88;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Services Section */
+        .services-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: linear-gradient(135deg, #003300 0%, #000 100%);
+            padding: 2.5rem;
+            border-radius: 15px;
+            border: 2px solid rgba(0, 255, 136, 0.3);
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 255, 136, 0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .service-card:hover::before {
+            opacity: 1;
+        }
+
+        .service-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 60px rgba(0, 255, 136, 0.4);
+            border-color: #00FF88;
+        }
+
+        .service-card h3 {
+            color: #00FF88;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card ul {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .service-card li {
+            padding: 0.5rem 0;
+            color: #ccc;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .service-card li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #00FF88;
+            font-weight: bold;
+        }
+
+        /* Philosophy Section */
+        .philosophy {
+            background: linear-gradient(135deg, #001a00 0%, #000 100%);
+        }
+
+        .philosophy-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+            border: 2px solid rgba(0, 255, 136, 0.2);
+            border-radius: 15px;
+            background: rgba(0, 51, 0, 0.3);
+        }
+
+        .philosophy-content h3 {
+            color: #00FF88;
+            font-size: 1.5rem;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .philosophy-content ul {
+            list-style: none;
+            margin-left: 1rem;
+        }
+
+        .philosophy-content li {
+            padding: 0.5rem 0;
+            color: #ccc;
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .philosophy-content li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: #00FF88;
+            font-size: 1.2rem;
+        }
+
+        /* Competitions Section */
+        .competitions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .comp-card {
+            background: linear-gradient(135deg, #0f2d25, #000);
+            padding: 2rem;
+            border-radius: 10px;
+            border: 2px solid rgba(57, 255, 20, 0.3);
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .comp-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 50px rgba(57, 255, 20, 0.4);
+            border-color: #39FF14;
+        }
+
+        .comp-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .comp-card h3 {
+            color: #39FF14;
+            margin-bottom: 1rem;
+        }
+
+        /* Copy Trading Section */
+        .copy-trading {
+            background: linear-gradient(135deg, #003300, #000);
+        }
+
+        .copy-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 3rem;
+            border: 2px solid #00FF88;
+            border-radius: 15px;
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .copy-content h2 {
+            color: #00FF88;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .copy-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .stat-item {
+            padding: 1.5rem;
+            background: rgba(0, 255, 136, 0.1);
+            border-radius: 10px;
+            border: 1px solid rgba(0, 255, 136, 0.3);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            color: #00FF88;
+            font-weight: bold;
+        }
+
+        .stat-label {
+            color: #888;
+            margin-top: 0.5rem;
+        }
+
+        /* Courses Section */
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .course-card {
+            background: linear-gradient(135deg, #0f2d25, #001a00);
+            padding: 2rem;
+            border-radius: 10px;
+            border: 1px solid rgba(0, 255, 136, 0.2);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .course-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 255, 136, 0.3);
+            border-color: #00FF88;
+        }
+
+        .course-card h3 {
+            color: #00FF88;
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+
+        .course-level {
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            background: rgba(0, 255, 136, 0.2);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: #00FF88;
+            margin-top: 1rem;
+        }
+
+        /* Pricing Section */
+        .pricing-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            background: linear-gradient(135deg, #001a00, #000);
+            padding: 3rem 2rem;
+            border-radius: 15px;
+            border: 2px solid rgba(0, 255, 136, 0.3);
+            text-align: center;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .pricing-card.featured {
+            border-color: #00FF88;
+            transform: scale(1.05);
+            box-shadow: 0 20px 60px rgba(0, 255, 136, 0.4);
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px) scale(1.05);
+        }
+
+        .pricing-badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #00FF88;
+            color: #000;
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.85rem;
+        }
+
+        .pricing-card h3 {
+            color: #00FF88;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .price {
+            font-size: 3rem;
+            color: #fff;
+            margin: 1rem 0;
+        }
+
+        .price span {
+            font-size: 1.2rem;
+            color: #888;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin: 2rem 0;
+            text-align: left;
+        }
+
+        .pricing-features li {
+            padding: 0.8rem 0;
+            color: #ccc;
+            border-bottom: 1px solid rgba(0, 255, 136, 0.1);
+        }
+
+        .pricing-features li::before {
+            content: '✓ ';
+            color: #00FF88;
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+
+        /* FAQ Section */
+        .faq-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: linear-gradient(135deg, #0f2d25, #001a00);
+            margin-bottom: 1.5rem;
+            border-radius: 10px;
+            border: 1px solid rgba(0, 255, 136, 0.2);
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .faq-item:hover {
+            border-color: #00FF88;
+        }
+
+        .faq-question {
+            padding: 1.5rem;
+            cursor: pointer;
+            color: #00FF88;
+            font-weight: 600;
+            font-size: 1.1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-answer {
+            padding: 0 1.5rem 1.5rem;
+            color: #ccc;
+            line-height: 1.6;
+        }
+
+        /* Testimonials */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            background: linear-gradient(135deg, #0f2d25, #000);
+            padding: 2rem;
+            border-radius: 10px;
+            border: 1px solid rgba(0, 255, 136, 0.2);
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            left: 20px;
+            font-size: 5rem;
+            color: rgba(0, 255, 136, 0.2);
+        }
+
+        .testimonial-text {
+            color: #ccc;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .testimonial-author {
+            color: #00FF88;
+            font-weight: 600;
+        }
+
+        .testimonial-role {
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: linear-gradient(135deg, #003300, #000);
+        }
+
+        .contact-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .contact-method {
+            padding: 2rem;
+            background: rgba(0, 255, 136, 0.1);
+            border-radius: 10px;
+            border: 1px solid rgba(0, 255, 136, 0.3);
+            transition: all 0.3s;
+        }
+
+        .contact-method:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 255, 136, 0.3);
+        }
+
+        .contact-icon {
+            font-size: 2.5rem;
+            color: #00FF88;
+            margin-bottom: 1rem;
+        }
+
+        .contact-method h3 {
+            color: #00FF88;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-method a {
+            color: #ccc;
+            text-decoration: none;
+        }
+
+        /* Footer */
+        footer {
+            background: #000;
+            padding: 3rem 5%;
+            text-align: center;
+            border-top: 1px solid rgba(0, 255, 136, 0.2);
+        }
+
+        .footer-content {
+            color: #888;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .social-links a {
+            color: #00FF88;
+            font-size: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            transform: scale(1.2);
+            text-shadow: 0 0 20px #00FF88;
+        }
+
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">CryptoEdge Academy</div>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#courses">Courses</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="grid-overlay"></div>
+        <div class="hero-content">
+            <h1>Master the Markets with <span class="typed-text"></span></h1>
+            <p>Signals. Education. Strategies. Growth.</p>
+            <div class="cta-buttons">
+                <a href="#pricing" class="btn btn-primary">Join Premium Signals</a>
+                <a href="#courses" class="btn btn-secondary">Explore Courses</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <h2 class="section-title">What We Offer</h2>
+        <p class="section-subtitle">Comprehensive crypto trading education and support</p>
+        <div class="about-grid fade-in">
+            <div class="about-card">
+                <div class="about-icon">📊</div>
+                <h3>Crypto Signals</h3>
+                <p>Real-time buy/sell signals with precise entries and targets</p>
+            </div>
+            <div class="about-card">
+                <div class="about-icon">🎓</div>
+                <h3>Crypto Education</h3>
+                <p>From beginner to advanced trading mastery</p>
+            </div>
+            <div class="about-card">
+                <div class="about-icon">💡</div>
+                <h3>Trading Strategies</h3>
+                <p>Proven strategies that work in any market</p>
+            </div>
+            <div class="about-card">
+                <div class="about-icon">🧠</div>
+                <h3>Smart Money Concept</h3>
+                <p>Learn how institutions trade the markets</p>
+            </div>
+            <div class="about-card">
+                <div class="about-icon">📈</div>
+                <h3>Copy Trading</h3>
+                <p>Automated trading on Bitget - 20% commission</p>
+            </div>
+            <div class="about-card">
+                <div class="about-icon">🏆</div>
+                <h3>Competitions</h3>
+                <p>Crypto & Forex trading competitions</p>
+            </div>
+            <div class="about-card">
+                <div class="about-icon">🎁</div>
+                <h3>Airdrops</h3>
+                <p>Exclusive airdrop opportunities</p>
+            </div>
+            <div class="about-card">
+                <div class="about-icon">💰</div>
+                <h3>Profit Sharing</h3>
+                <p>Earn 20% commission on copy trades (min $50)</p>
+            </div>
+            <div class="about-card">
+                <div class="about-icon">📸</div>
+                <h3>Instagram Community</h3>
+                <p>Daily tips, updates & market insights</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <h2 class="section-title">Our Services</h2>
+        <p class="section-subtitle">Everything you need to succeed in crypto trading</p>
+        <div class="services-container fade-in">
+            <div class="service-card">
+                <h3>🎯 Crypto Signals</h3>
+                <p>Professional trading signals to guide your decisions</p>
+                <ul>
+                    <li>Buy/Sell/Hold suggestions</li>
+                    <li>Technical analysis based</li>
+                    <li>Real-time entries, targets & SL</li>
+                    <li>Helps avoid risky conditions</li>
+                    <li>Consistent growth focused</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <h3>📚 Crypto Education</h3>
+                <p>Build a strong foundation for profitable trading</p>
+                <ul>
+                    <li>Beginner to advanced courses</li>
+                    <li>Interactive tutorials & webinars</li>
+                    <li>Comprehensive PDFs</li>
+                    <li>Live trading classes</li>
+                    <li>Long-term knowledge building</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <h3>✨ Overall Benefits</h3>
+                <p>Why choose CryptoEdge Academy</p>
+                <ul>
+                    <li>Profit-oriented signals</li>
+                    <li>Strong educational foundation</li>
+                    <li>Reduced trading risk</li>
+                    <li>Enhanced confidence</li>
+                    <li>Time-saving strategies</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Philosophy Section -->
+    <section class="philosophy">
+        <h2 class="section-title">Our Trading Philosophy</h2>
+        <p class="section-subtitle">Built on Smart Money Concepts</p>
+        <div class="philosophy-content fade-in">
+            <p>At CryptoEdge Academy, we focus on institutional trading strategies that consistently outperform retail approaches. Our methodology is rooted in understanding how smart money moves markets.</p>
+            
+            <h3>Core Principles</h3>
+            <ul>
+                <li><strong>Smart Money Concepts (SMC):</strong> We teach you to think like institutions, not retail traders</li>
+                <li><strong>Fair Value Gaps (FVG):</strong> Identify and trade imbalances in price action</li>
+                <li><strong>Liquidity Hunts:</strong> Understand where institutions are targeting stops</li>
+                <li><strong>Market Structure:</strong> Read the market's true intention through structure analysis</li>
+                <li><strong>Risk Management:</strong> Protect your capital first, profits second</li>
+                <li><strong>Long-term Consistency:</strong> Build sustainable trading habits that last</li>
+            </ul>
+            
+            <p style="margin-top: 2rem;">We don't chase pumps. We don't gamble. We trade with precision, patience, and a proven edge in the market.</p>
+        </div>
+    </section>
+
+    <!-- Competitions Section -->
+    <section id="competitions">
+        <h2 class="section-title">Competitions & Airdrops</h2>
+        <p class="section-subtitle">Exclusive opportunities for our community</p>
+        <div class="competitions-grid fade-in">
+            <div class="comp-card">
+                <div class="comp-icon">🏆</div>
+                <h3>Crypto Competitions</h3>
+                <p>Compete with the best traders and win prizes</p>
+            </div>
+            <div class="comp-card">
+                <div class="comp-icon">💹</div>
+                <h3>Forex Competitions</h3>
+                <p>Test your skills in forex trading challenges</p>
+            </div>
+            <div class="comp-card">
+                <div class="comp-icon">🎁</div>
+                <h3>Airdrop Updates</h3>
+                <p>Get early access to token airdrops</p>
+            </div>
+            <div class="comp-card">
+                <div class="comp-icon">🎖️</div>
+                <h3>Rewards & Leaderboards</h3>
+                <p>Track your progress and earn recognition</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Copy Trading Section -->
+    <section class="copy-trading">
+        <h2 class="section-title">Copy Trading on Bitget</h2>
+        <p class="section-subtitle">Follow our trades automatically</p>
+        <div class="copy-content fade-in">
+            <h2>Automated Trading Made Simple</h2>
+            <p>Connect your Bitget account and copy our trades in real-time. Let our expertise work for you 24/7.</p>
+            
+            <div class="copy-stats">
+                <div class="stat-item">
+                    <div class="stat-number">20%</div>
+                    <div class="stat-label">Commission Rate</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">$50</div>
+                    <div class="stat-label">Minimum Investment</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Trading Active</div>
+                </div>
+            </div>
+            
+            <a href="#contact" class="btn btn-primary">Start Copy Trading</a>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section id="courses">
+        <h2 class="section-title">Course Library</h2>
+        <p class="section-subtitle">Master crypto trading step by step</p>
+        <div class="courses-grid fade-in">
+            <div class="course-card">
+                <h3>Crypto Trading for Beginners</h3>
+                <p>Start your trading journey with solid fundamentals and practical knowledge</p>
+                <span class="course-level">Beginner</span>
+            </div>
+            <div class="course-card">
+                <h3>Smart Money Concepts Mastery</h3>
+                <p>Learn to trade like institutions with advanced SMC techniques</p>
+                <span class="course-level">Advanced</span>
+            </div>
+            <div class="course-card">
+                <h3>FVG + Liquidity Hunts Strategy</h3>
+                <p>Master Fair Value Gaps and liquidity-based trading strategies</p>
+                <span class="course-level">Intermediate</span>
+            </div>
+            <div class="course-card">
+                <h3>Risk Management Essentials</h3>
+                <p>Protect your capital and maximize longevity in the markets</p>
+                <span class="course-level">All Levels</span>
+            </div>
+            <div class="course-card">
+                <h3>Technical Analysis Deep Dive</h3>
+                <p>Chart patterns, indicators, and price action mastery</p>
+                <span class="course-level">Intermediate</span>
+            </div>
+            <div class="course-card">
+                <h3>Psychology of Trading</h3>
+                <p>Master your emotions and develop a winning trader's mindset</p>
+                <span class="course-level">All Levels</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials">
+        <h2 class="section-title">What Our Students Say</h2>
+        <p class="section-subtitle">Real results from real traders</p>
+        <div class="testimonials-grid fade-in">
+            <div class="testimonial-card">
+                <p class="testimonial-text">CryptoEdge Academy completely changed my trading approach. Within 3 months, I went from consistent losses to profitable trades. The SMC strategy is a game-changer!</p>
+                <p class="testimonial-author">Sarah M.</p>
+                <p class="testimonial-role">Premium Member</p>
+            </div>
+            <div class="testimonial-card">
+                <p class="testimonial-text">The signals are incredibly accurate and the education backing them helps me understand WHY we're taking each trade. Made back my course investment in the first week.</p>
+                <p class="testimonial-author">David K.</p>
+                <p class="testimonial-role">Course Student</p>
+            </div>
+            <div class="testimonial-card">
+                <p class="testimonial-text">Best decision I made was joining the copy trading program. Passive income while I learn. The transparency and professionalism are unmatched.</p>
+                <p class="testimonial-author">Michael R.</p>
+                <p class="testimonial-role">Copy Trader</p>
+            </div>
+            <div class="testimonial-card">
+                <p class="testimonial-text">From knowing nothing about crypto to making consistent profits in 6 months. The community support and educational content are worth every penny.</p>
+                <p class="testimonial-author">Jessica L.</p>
+                <p class="testimonial-role">Beginner Course Graduate</p>
+            </div>
+            <div class="testimonial-card">
+                <p class="testimonial-text">The FVG and liquidity strategies alone have 3x'd my win rate. This isn't just signals - it's a complete trading education.</p>
+                <p class="testimonial-author">Alex T.</p>
+                <p class="testimonial-role">Advanced Member</p>
+            </div>
+            <div class="testimonial-card">
+                <p class="testimonial-text">Finally found a trading community that focuses on education over hype. The results speak for themselves.</p>
+                <p class="testimonial-author">Chris W.</p>
+                <p class="testimonial-role">6-Month Member</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing">
+        <h2 class="section-title">Choose Your Plan</h2>
+        <p class="section-subtitle">Flexible options for every trader</p>
+        <div class="pricing-container fade-in">
+            <div class="pricing-card">
+                <h3>Free</h3>
+                <div class="price">$0<span>/month</span></div>
+                <ul class="pricing-features">
+                    <li>Basic market updates</li>
+                    <li>Community access</li>
+                    <li>Weekly educational content</li>
+                    <li>Limited competition access</li>
+                </ul>
+                <a href="https://wa.me/923083923876?text=Hi!%20I'm%20interested%20in%20the%20*Free%20Plan*%20at%20CryptoEdge%20Academy.%20Can%20you%20provide%20more%20details?" target="_blank" class="btn btn-secondary">Get Started</a>
+            </div>
+            
+            <div class="pricing-card featured">
+                <span class="pricing-badge">MOST POPULAR</span>
+                <h3>Premium Signals</h3>
+                <div class="price">$99<span>/month</span></div>
+                <ul class="pricing-features">
+                    <li>Daily premium signals</li>
+                    <li>Real-time entry & exit alerts</li>
+                    <li>Risk management guidance</li>
+                    <li>Priority support</li>
+                    <li>Full competition access</li>
+                    <li>Monthly strategy webinars</li>
+                    <li>Instagram exclusive content</li>
+                </ul>
+                <a href="https://wa.me/923083923876?text=Hi!%20I'm%20interested%20in%20the%20*Premium%20Signals%20Plan*%20($99/month)%20at%20CryptoEdge%20Academy.%20Can%20you%20provide%20more%20details?" target="_blank" class="btn btn-primary">Join Premium</a>
+            </div>
+            
+            <div class="pricing-card">
+                <h3>Master Bundle</h3>
+                <div class="price">$299<span>/month</span></div>
+                <ul class="pricing-features">
+                    <li>Everything in Premium</li>
+                    <li>Full course library access</li>
+                    <li>1-on-1 consultation sessions</li>
+                    <li>Advanced SMC strategies</li>
+                    <li>Portfolio review & feedback</li>
+                    <li>Copy trading access</li>
+                    <li>Exclusive mastermind group</li>
+                    <li>Lifetime course updates</li>
+                </ul>
+                <a href="https://wa.me/923083923876?text=Hi!%20I'm%20interested%20in%20the%20*Master%20Bundle%20Plan*%20($299/month)%20at%20CryptoEdge%20Academy.%20Can%20you%20provide%20more%20details?" target="_blank" class="btn btn-secondary">Go Pro</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq">
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <p class="section-subtitle">Everything you need to know</p>
+        <div class="faq-container fade-in">
+            <div class="faq-item">
+                <div class="faq-question">
+                    How accurate are your signals?
+                    <span>+</span>
+                </div>
+                <div class="faq-answer">
+                    Our signals are based on professional technical analysis and Smart Money Concepts. While no trading system is 100% accurate, our signals maintain a strong win rate with proper risk management. Past performance doesn't guarantee future results.
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    Do I need prior trading experience?
+                    <span>+</span>
+                </div>
+                <div class="faq-answer">
+                    Not at all! We offer courses from complete beginner to advanced levels. Our beginner course starts with the absolute basics and builds your knowledge systematically.
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    What is your refund policy?
+                    <span>+</span>
+                </div>
+                <div class="faq-answer">
+                    We offer a 7-day money-back guarantee for course purchases. For subscriptions, you can cancel anytime and won't be charged for the following month.
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    How does copy trading work?
+                    <span>+</span>
+                </div>
+                <div class="faq-answer">
+                    Connect your Bitget account to our master trading account. Our trades are automatically replicated in your account proportionally to your capital. Minimum investment is $50, and we charge a 20% performance fee on profits only.
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    What trading style do you teach?
+                    <span>+</span>
+                </div>
+                <div class="faq-answer">
+                    We specialize in Smart Money Concepts (SMC) developed by Michael J. Huddleston. This includes Fair Value Gaps, liquidity hunts, market structure analysis, and institutional order flow. It's a complete paradigm shift from retail trading.
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    How do I receive signals?
+                    <span>+</span>
+                </div>
+                <div class="faq-answer">
+                    Premium members get instant signals via email and Instagram direct messages. Each signal includes entry price, take profit targets, stop loss, and risk management guidelines.
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    Can I upgrade or downgrade my plan?
+                    <span>+</span>
+                </div>
+                <div class="faq-answer">
+                    Yes! You can upgrade anytime and the price difference is prorated. Downgrades take effect at the start of your next billing cycle.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <h2 class="section-title">Get In Touch</h2>
+        <p class="section-subtitle">Join thousands of successful traders</p>
+        <div class="contact-content fade-in">
+            <p>Ready to transform your trading? Reach out to us through any of these channels:</p>
+            
+            <div class="contact-methods">
+                <div class="contact-method">
+                    <div class="contact-icon">📱</div>
+                    <h3>WhatsApp</h3>
+                    <a href="https://wa.me/923083923876" target="_blank">+92 308 3923876</a>
+                </div>
+                <div class="contact-method">
+                    <div class="contact-icon">📧</div>
+                    <h3>Email</h3>
+                    <a href="mailto:info@cryptoedge.academy">info@cryptoedge.academy</a>
+                </div>
+                <div class="contact-method">
+                    <div class="contact-icon">📸</div>
+                    <h3>Instagram</h3>
+                    <a href="https://www.instagram.com/cryptoedge.academy/" target="_blank">@cryptoedge.academy</a>
+                </div>
+            </div>
+            
+            <div style="margin-top: 3rem;">
+                <a href="https://www.instagram.com/cryptoedge.academy/" target="_blank" class="btn btn-primary" style="margin-right: 1rem;">Follow on Instagram</a>
+                <a href="https://wa.me/923083923876" target="_blank" class="btn btn-secondary">Contact via WhatsApp</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="logo" style="margin-bottom: 2rem;">CryptoEdge Academy</div>
+            
+            <p>© 2024 CryptoEdge Academy. All rights reserved.</p>
+            <p style="margin-top: 1rem; font-size: 0.85rem;">Trading involves risk. Past performance does not guarantee future results.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Infinite typing animation for hero title
+        const heroTypedText = document.querySelector('.typed-text');
+        const textToType = "CryptoEdge Academy";
+        let heroCharIndex = 0;
+
+        function typeHeroText() {
+            if (heroCharIndex < textToType.length) {
+                heroTypedText.textContent += textToType.charAt(heroCharIndex);
+                heroCharIndex++;
+                setTimeout(typeHeroText, 100);
+            } else {
+                // Pause then restart from beginning
+                setTimeout(() => {
+                    heroTypedText.textContent = '';
+                    heroCharIndex = 0;
+                    typeHeroText();
+                }, 1000);
+            }
+        }
+
+        // Start hero typing animation
+        window.addEventListener('load', () => {
+            setTimeout(typeHeroText, 1000);
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // FAQ Toggle
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const answer = question.nextElementSibling;
+                const isOpen = answer.style.display === 'block';
+                
+                // Close all answers
+                document.querySelectorAll('.faq-answer').forEach(a => a.style.display = 'none');
+                document.querySelectorAll('.faq-question span').forEach(s => s.textContent = '+');
+                
+                // Toggle current
+                if (!isOpen) {
+                    answer.style.display = 'block';
+                    question.querySelector('span').textContent = '−';
+                }
+            });
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
